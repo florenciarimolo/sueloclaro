@@ -278,7 +278,7 @@ export default async function ProductPage({ params }: Props) {
             <li key={`${variant.color}-${variant.asin}`}>
               <a
                 href={amazonProductUrl(variant.asin)}
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="inline-flex rounded-full border border-stone-300 bg-white px-4 py-2 text-sm text-stone-800 hover:border-teal-700 hover:text-teal-800"
               >
                 {variant.color} en Amazon
@@ -292,7 +292,7 @@ export default async function ProductPage({ params }: Props) {
           </p>
           <a
             href={amazonUrl}
-            rel="noopener noreferrer"
+            rel="sponsored noopener"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-800 px-6 py-3 text-sm font-medium text-white hover:bg-teal-900"
           >
             Ver en Amazon

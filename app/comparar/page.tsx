@@ -11,6 +11,7 @@ import {
 } from "@/lib/format";
 import { breadcrumbJsonLd, JsonLd, webPageJsonLd } from "@/lib/json-ld";
 import { getProductsBySlugs, getProductsForCompare } from "@/lib/queries";
+import { publishedPairLinks } from "@/lib/sibling-pairs";
 import { getSiteUrl } from "@/lib/site";
 
 type SearchParams = Promise<{ a?: string; b?: string }>;
@@ -53,6 +54,7 @@ export default async function ComparePage({
   const left = params.a ? bySlug.get(params.a) : undefined;
   const right = params.b ? bySlug.get(params.b) : undefined;
   const origin = getSiteUrl();
+  const pairLinks = publishedPairLinks(options);
 
   const rows: { label: string; a: string; b: string }[] = [
     {
@@ -183,6 +185,28 @@ export default async function ComparePage({
           </tbody>
         </table>
       </div>
+
+      {pairLinks.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold text-stone-900">Dudas frecuentes entre dos modelos</h2>
+          <p className="mt-2 text-sm text-stone-600">
+            Parejas que se confunden o que se comparan antes de comprar, con sus diferencias
+            explicadas.
+          </p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {pairLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="block rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 hover:border-teal-700 hover:text-teal-800"
+                >
+                  {link.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </main>
   );
 }

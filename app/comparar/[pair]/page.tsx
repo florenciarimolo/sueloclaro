@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { ArrowRightIcon } from "@/components/icons";
 import { RobotSchematic } from "@/components/RobotSchematic";
+import { amazonProductUrl } from "@/lib/amazon";
 import type { ProductWithBrand } from "@/lib/database.types";
 import {
+  clipMetaDescription,
   formatDock,
   formatHeight,
   formatSuction,
@@ -11,7 +14,15 @@ import {
 } from "@/lib/format";
 import { breadcrumbJsonLd, JsonLd, webPageJsonLd } from "@/lib/json-ld";
 import { getProductSlugs, getProductsBySlugs } from "@/lib/queries";
-import { matchSiblingPair, pairPath, pairResolution, publishedPairSegments } from "@/lib/sibling-pairs";
+import {
+  matchSiblingPair,
+  pairLabel,
+  pairPath,
+  pairResolution,
+  publishedPairSegments,
+  sameBrand,
+  shortModelName,
+} from "@/lib/sibling-pairs";
 import { getSiteUrl } from "@/lib/site";
 
 type Props = PageProps<"/comparar/[pair]">;
@@ -19,11 +30,50 @@ type Props = PageProps<"/comparar/[pair]">;
 export const dynamicParams = true;
 
 function pairTitle(left: ProductWithBrand, right: ProductWithBrand) {
-  return `${left.name} o ${right.name}`;
+  return `${pairLabel(left.name, right.name)}: diferencias`;
+}
+
+function pairHeadline(left: ProductWithBrand, right: ProductWithBrand) {
+  return `${pairLabel(left.name, right.name)}: diferencias y para qué casa es cada uno`;
+}
+
+/** La diferencia más visible, para que el resultado de Google ya diga algo concreto. */
+function keyDifference(left: ProductWithBrand, right: ProductWithBrand): string | null {
+  const a = shortModelName(left.name);
+  const b = shortModelName(right.name);
+  if (left.pa_suction !== right.pa_suction) {
+    const [more, less] = left.pa_suction > right.pa_suction ? [left, right] : [right, left];
+    return `${shortModelName(more.name)} anuncia ${formatSuction(more.pa_suction)} y ${shortModelName(less.name)}, ${formatSuction(less.pa_suction)}.`;
+  }
+  if (left.dock !== right.dock) {
+    return `${a}: ${formatDock(left.dock).toLowerCase()}. ${b}: ${formatDock(right.dock).toLowerCase()}.`;
+  }
+  if (left.height_mm && right.height_mm && left.height_mm !== right.height_mm) {
+    return `${a} mide ${formatHeight(left.height_mm)} de alto y ${b}, ${formatHeight(right.height_mm)}.`;
+  }
+  return null;
 }
 
 function pairDescription(left: ProductWithBrand, right: ProductWithBrand) {
-  return `En qué se diferencian ${left.name} y ${right.name}, y para qué casa encaja cada uno.`;
+  const a = shortModelName(left.name);
+  const b = shortModelName(right.name);
+  const key = keyDifference(left, right);
+  return clipMetaDescription(
+    `¿${a} o ${b}? ${key ? `${key} ` : ""}Base, mopa, navegación, altura y para qué casa encaja cada uno.`,
+  );
+}
+
+function AmazonButton({ product }: { product: ProductWithBrand }) {
+  return (
+    <a
+      href={amazonProductUrl(product.asin)}
+      rel="sponsored noopener"
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-800 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-900"
+    >
+      Ver {shortModelName(product.name)} en Amazon
+      <ArrowRightIcon className="h-4 w-4" />
+    </a>
+  );
 }
 
 function differenceLines(left: ProductWithBrand, right: ProductWithBrand): string[] {
@@ -116,8 +166,11 @@ export default async function SiblingComparePage({ params }: Props) {
   const origin = getSiteUrl();
   const path = pairPath(left.slug, right.slug);
   const title = pairTitle(left, right);
+  const headline = pairHeadline(left, right);
+  const label = pairLabel(left.name, right.name);
   const description = pairDescription(left, right);
   const lines = differenceLines(left, right);
+  const siblings = sameBrand(left.name, right.name);
 
   const rows: { label: string; a: string; b: string }[] = [
     { label: "Succión", a: formatSuction(left.pa_suction), b: formatSuction(right.pa_suction) },
@@ -144,7 +197,7 @@ export default async function SiblingComparePage({ params }: Props) {
             [
               { name: "Inicio", path: "/" },
               { name: "Comparar", path: "/comparar" },
-              { name: title, path },
+              { name: label, path },
             ],
             origin,
           ),
@@ -166,17 +219,39 @@ export default async function SiblingComparePage({ params }: Props) {
             <span aria-hidden="true"> / </span>
           </li>
           <li aria-current="page" className="text-stone-700">
-            {title}
+            {label}
           </li>
         </ol>
       </nav>
 
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">{title}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">{headline}</h1>
       <p className="mt-3 text-stone-700">
-        {left.name} y {right.name} se confunden porque son de la misma familia. Aquí se
-        lee en qué se diferencian y para qué casa encaja cada uno, con los datos ya
-        guardados en cada ficha.
+        {siblings
+          ? `${left.name} y ${right.name} se confunden porque son de la misma familia.`
+          : `${left.name} y ${right.name} son de marcas distintas y están en el mismo tramo de la gama media, así que suelen acabar en la misma lista.`}{" "}
+        Aquí se lee en qué se diferencian y para qué casa encaja cada uno, con los datos de
+        cada ficha.
       </p>
+
+      <section aria-label="Resumen" className="mt-6 grid gap-4 md:grid-cols-2">
+        {[left, right].map((product) => (
+          <div
+            key={product.slug}
+            className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-gradient-to-br from-white to-teal-50 p-5"
+          >
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-teal-800">
+                {product.brands?.name}
+              </p>
+              <p className="mt-1 text-lg font-semibold text-stone-900">{product.name}</p>
+              <p className="mt-2 text-sm text-stone-700">{product.summary}</p>
+            </div>
+            <div>
+              <AmazonButton product={product} />
+            </div>
+          </div>
+        ))}
+      </section>
 
       <section className="mt-8">
         <h2 className="text-lg font-semibold text-stone-900">En qué se diferencian</h2>
@@ -211,6 +286,9 @@ export default async function SiblingComparePage({ params }: Props) {
               <p className="mt-1 text-stone-700">{product.for_whom}</p>
               <h4 className="mt-4 text-sm font-semibold text-stone-900">Para quién no</h4>
               <p className="mt-1 text-sm text-stone-600">{product.not_for_whom}</p>
+              <div className="mt-5">
+                <AmazonButton product={product} />
+              </div>
             </article>
           ))}
         </div>

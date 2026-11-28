@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: ProductWithBrand }) {
         </div>
         <a
           href={amazonProductUrl(product.asin)}
-          rel="noopener noreferrer"
+          rel="sponsored noopener"
           className="relative z-10 mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-teal-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-900"
         >
           Ver en Amazon

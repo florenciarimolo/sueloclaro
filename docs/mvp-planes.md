@@ -12,6 +12,8 @@ La fase 7 sigue cerrada hasta que Amazon conceda la API. Sin precio en la web no
 
 Lo que falta para aparecer en las búsquedas de modelo y de duda concreta son las fases 8, 9 y 10. Van en ese orden. La 9 y la 10 las hace la propietaria: un agent no entra en Search Console ni publica fuera de la web.
 
+Actualización del 28 de noviembre de 2026: la fase 8 está hecha y la fase 11 cambia sus títulos y amplía su lista. Las fases 9 y 10 se repiten después de desplegar la 11. Plazo de Amazon: alta el 28 de septiembre de 2026, así que las 3 ventas tienen que llegar antes del 27 de marzo de 2027.
+
 ---
 
 ## Fase 1. Cerrar el catálogo
@@ -196,3 +198,19 @@ Prepara una lista corta, de tres a cinco sitios en español donde ya se hable de
 
 La propietaria decide si escribe. El texto, si lo hay, dice qué cubre la página (para quién es cada modelo) y no promete un precio ni una oferta. No uses granjas de enlaces, directorios de pago ni comentarios idénticos en varios sitios.
 ```
+
+---
+
+## Fase 11. Comparativas con «vs», más parejas y botón a Amazon
+
+Hecha el 28 de noviembre de 2026. Motivo: en Search Console, 6 de los 7 clics y la mayoría de las impresiones vienen de `/comparar/{a}-o-{b}`, y quien busca escribe «vs» («xiaomi x20 pro vs x20+», «qrevo s5v vs qrevo s pro»). Esta fase sustituye las reglas de título y de lista cerrada de la fase 8.
+
+- Las URL no cambian: siguen siendo `/comparar/{slug-a}-o-{slug-b}`, porque ya están indexadas.
+- Title: «{Pareja} vs …: diferencias | SueloClaro». H1: «… : diferencias y para qué casa es cada uno». La marca se escribe una vez si las dos son de la misma marca, y «Xiaomi Robot Vacuum» se acorta a «Xiaomi».
+- La description arranca con la diferencia más visible (succión, base o altura), tomada de los campos.
+- La lista de `lib/sibling-pairs.ts` pasa de 8 a 22 parejas: hermanos de la misma marca y parejas de marcas distintas en el mismo tramo de la gama. Sigue siendo una lista cerrada: no se hace el producto cartesiano.
+- Cada comparativa lleva un resumen con botón «Ver {modelo} en Amazon» y otro botón en cada tarjeta de «Para qué casa». Antes no tenía ningún enlace a Amazon.
+- `/comparar` enlaza todas las comparativas publicadas.
+- Los enlaces a Amazon pasan a `rel="sponsored noopener"`. Ya no llevan `noreferrer`, para que Amazon vea de qué web llega el clic.
+- Difusión fuera de Google: `docs/difusion.md`.
+
