@@ -12,6 +12,10 @@ const plexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
+// Las páginas leen Supabase al generarse. Se regeneran cada hora para recoger los datos
+// que las migraciones cambian después de la build de Vercel.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {

@@ -4,6 +4,10 @@ import { getBrands, getProductSlugs } from "@/lib/queries";
 import { pairPath, SIBLING_PAIRS } from "@/lib/sibling-pairs";
 import { getSiteUrl } from "@/lib/site";
 
+// Las páginas leen Supabase al generarse. Se regeneran cada hora para recoger los datos
+// que las migraciones cambian después de la build de Vercel.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = getSiteUrl();
   const [slugs, brands] = await Promise.all([
