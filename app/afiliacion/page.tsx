@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AfiliacionPage() {
   const origin = getSiteUrl();
   return (
-    <main className="max-w-2xl">
+    <main className="mx-auto max-w-2xl">
       <JsonLd
         data={webPageJsonLd({
           name: "Afiliación | SueloClaro",
@@ -24,10 +24,10 @@ export default function AfiliacionPage() {
           origin,
         })}
       />
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
+      <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink">
         Afiliación
       </h1>
-      <div className="mt-4 space-y-4 text-stone-700">
+      <div className="mt-4 space-y-4 text-ink-soft">
         <p>
           SueloClaro participa en el programa de afiliados de Amazon.es. Los
           enlaces de producto van a la ficha en https://www.amazon.es/dp/ más

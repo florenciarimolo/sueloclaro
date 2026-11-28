@@ -22,13 +22,13 @@ export function CompareSelectors({ products, a, b }: Props) {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="card grid gap-4 p-4 sm:grid-cols-2">
       <label className="block text-sm">
-        <span className="text-stone-600">Modelo A</span>
+        <span className="text-sm font-medium text-ink-soft">Modelo A</span>
         <select
           value={a ?? ""}
           onChange={(event) => update(event.target.value, b ?? "")}
-          className="mt-1 w-full rounded border border-stone-300 bg-white px-2 py-2"
+          className="field mt-1.5"
         >
           <option value="">Elige un modelo</option>
           {products.map((product) => (
@@ -39,11 +39,11 @@ export function CompareSelectors({ products, a, b }: Props) {
         </select>
       </label>
       <label className="block text-sm">
-        <span className="text-stone-600">Modelo B</span>
+        <span className="text-sm font-medium text-ink-soft">Modelo B</span>
         <select
           value={b ?? ""}
           onChange={(event) => update(a ?? "", event.target.value)}
-          className="mt-1 w-full rounded border border-stone-300 bg-white px-2 py-2"
+          className="field mt-1.5"
         >
           <option value="">Elige un modelo</option>
           {products.map((product) => (

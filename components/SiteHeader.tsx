@@ -14,10 +14,10 @@ const nav = [
 function Logo() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className="h-8 w-8">
-      <circle cx="16" cy="16" r="14" className="fill-teal-700" />
-      <circle cx="16" cy="16" r="9" className="fill-teal-50" />
-      <circle cx="16" cy="16" r="3.5" className="fill-teal-700" />
-      <rect x="12.5" y="4" width="7" height="4" rx="2" className="fill-teal-50" />
+      <rect width="32" height="32" rx="8" className="fill-brand" />
+      <circle cx="16" cy="17" r="9.5" className="fill-white" />
+      <circle cx="16" cy="17" r="3.2" className="fill-brand" />
+      <rect x="12.5" y="6" width="7" height="3.5" rx="1.75" className="fill-white" />
     </svg>
   );
 }
@@ -46,6 +46,11 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+function isActive(pathname: string, href: string) {
+  if (href.startsWith("/guias")) return pathname.startsWith("/guias");
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const menuId = useId();
@@ -66,18 +71,15 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="relative z-40 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-xl font-semibold tracking-tight text-stone-900"
-        >
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight text-ink">
           <Logo />
           SueloClaro
         </Link>
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-800 hover:bg-teal-50 hover:text-teal-800 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink md:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
@@ -85,22 +87,28 @@ export function SiteHeader() {
           <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
           <MenuIcon open={open} />
         </button>
-        <nav aria-label="Principal" className="hidden gap-1 text-sm text-stone-700 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-3 py-1.5 hover:bg-teal-50 hover:text-teal-800"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden items-center gap-6 md:flex">
+          <nav aria-label="Principal" className="flex items-center gap-1 text-sm font-medium">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                className="rounded-md px-3 py-2 text-ink-soft hover:bg-subtle hover:text-ink aria-[current=page]:text-brand"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <Link href="/#asistente" className="btn btn-primary btn-sm">
+            ¿Cuál me conviene?
+          </Link>
+        </div>
       </div>
       {open ? (
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-full h-dvh bg-stone-900/20 md:hidden"
+          className="absolute inset-x-0 top-full h-dvh bg-ink/20 md:hidden"
           onClick={() => setOpen(false)}
         />
       ) : null}
@@ -108,19 +116,25 @@ export function SiteHeader() {
         <nav
           id={menuId}
           aria-label="Principal"
-          className="absolute inset-x-0 top-full border-y border-stone-200 bg-white px-4 py-3 shadow-lg md:hidden"
+          className="absolute inset-x-0 top-full border-b border-line bg-surface px-4 py-3 shadow-lg md:hidden"
         >
-          <ul className="flex flex-col gap-1 text-base text-stone-800">
+          <ul className="flex flex-col gap-1 text-base font-medium text-ink">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-lg px-3 py-2.5 hover:bg-teal-50 hover:text-teal-800"
+                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                  className="block rounded-md px-3 py-2.5 hover:bg-subtle aria-[current=page]:text-brand"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li className="pt-2">
+              <Link href="/#asistente" className="btn btn-primary w-full">
+                ¿Cuál me conviene?
+              </Link>
+            </li>
           </ul>
         </nav>
       ) : null}

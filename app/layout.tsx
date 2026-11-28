@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -30,15 +38,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-ES">
+    <html lang="es-ES" className={plexSans.variable}>
       <body className="flex min-h-screen flex-col">
         <SiteHeader />
-        <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</div>
+        <div className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-8 sm:px-6">{children}</div>
         <SiteFooter />
       </body>
     </html>

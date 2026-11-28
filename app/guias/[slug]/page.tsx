@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideArticle } from "@/components/GuideArticle";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductTable } from "@/components/ProductTable";
+import { toCatalogItem } from "@/lib/catalog-view";
 import {
   GUIDE_FAQ,
   GUIDE_FILTERS,
@@ -47,7 +48,7 @@ export default async function GuidePage({ params }: Props) {
   const related = await getProducts(GUIDE_FILTERS[slug]);
 
   return (
-    <main className="max-w-2xl">
+    <main>
       <JsonLd
         data={[
           articleJsonLd({
@@ -67,64 +68,63 @@ export default async function GuidePage({ params }: Props) {
         ]}
       />
 
-      <nav aria-label="Migas" className="mb-4 text-sm text-stone-500">
-        <ol className="flex flex-wrap gap-1">
-          <li>
-            <Link href="/" className="hover:text-teal-800">
-              Inicio
-            </Link>
-            <span aria-hidden="true"> / </span>
-          </li>
-          <li aria-current="page" className="text-stone-700">
-            {meta.title}
-          </li>
-        </ol>
-      </nav>
+      <div className="mx-auto max-w-2xl">
+        <nav aria-label="Migas" className="crumbs mb-4">
+          <ol className="flex flex-wrap gap-1">
+            <li>
+              <Link href="/">Inicio</Link>
+              <span aria-hidden="true"> › </span>
+            </li>
+            <li aria-current="page" className="text-ink-soft">
+              {meta.title}
+            </li>
+          </ol>
+        </nav>
 
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
-        {meta.title}
-      </h1>
-      <p className="mt-3 text-stone-600">{meta.description}</p>
+        <p className="eyebrow text-brand">Guía de compra</p>
+        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink">
+          {meta.title}
+        </h1>
+        <p className="mt-4 border-b border-line pb-6 text-lg leading-relaxed text-ink-soft">{meta.description}</p>
 
-      <div className="mt-6">
-        <GuideArticle slug={slug} />
+        <div className="mt-6">
+          <GuideArticle slug={slug} />
+        </div>
+
+        <section className="mt-14">
+          <h2 className="section-title text-ink">Preguntas frecuentes</h2>
+          <dl className="mt-5 grid gap-4">
+            {faq.map((item) => (
+              <div key={item.question} className="card p-5">
+                <dt className="font-semibold leading-snug text-ink">{item.question}</dt>
+                <dd className="mt-2 leading-relaxed text-ink-soft">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold tracking-tight text-stone-900">Preguntas frecuentes</h2>
-        <dl className="mt-4 grid gap-4">
-          {faq.map((item) => (
-            <div key={item.question}>
-              <dt className="font-medium text-stone-900">{item.question}</dt>
-              <dd className="mt-1 text-stone-700">{item.answer}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold tracking-tight text-stone-900">
+      <section className="mt-14 border-t border-line pt-10">
+        <h2 className="section-title text-ink">
           Modelos que encajan
         </h2>
         {related.length === 0 ? (
-          <p className="mt-4 text-stone-600">No hay modelos con este criterio.</p>
+          <p className="mt-4 text-ink-soft">No hay modelos con este criterio.</p>
         ) : (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {related.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
+          <div className="mt-4">
+            <ProductTable items={related.map(toCatalogItem)} />
           </div>
         )}
         {meta.listingHref ? (
           <p className="mt-6">
             <Link
               href={meta.listingHref}
-              className="font-medium text-teal-800 hover:underline"
+              className="text-link"
             >
               Ver el listado
             </Link>
             {" · "}
-            <Link href="/comparar" className="font-medium text-teal-800 hover:underline">
+            <Link href="/comparar" className="text-link">
               Comparar dos fichas
             </Link>
           </p>

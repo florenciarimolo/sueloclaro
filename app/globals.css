@@ -1,30 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --accent: #0f766e;
+/*
+ * SueloClaro como comparador: superficies blancas sobre gris claro, un azul
+ * de marca para lo navegable, naranja solo para ir a Amazon, y verde / rojo
+ * reservados para "encaja" / "no encaja".
+ */
+@theme {
+  --color-page: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-subtle: #f7f8fa;
+  --color-line: #dfe3ea;
+  --color-line-strong: #c5ccd6;
+  --color-ink: #121722;
+  --color-ink-soft: #3b4351;
+  --color-muted: #646d7c;
+
+  --color-brand: #1a4fd0;
+  --color-brand-dark: #133b9e;
+  --color-brand-soft: #eaf0fd;
+
+  --color-cta: #f79a1e;
+  --color-cta-dark: #e3860a;
+
+  --color-good: #0f7a54;
+  --color-good-soft: #e4f4ec;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdecea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf3dc;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   body {
     margin: 0;
     min-height: 100vh;
-    background: #fafaf9;
-    color: #1c1917;
-    font-family:
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      "Segoe UI",
-      Roboto,
-      Helvetica,
-      Arial,
-      sans-serif;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 
   a {
     color: inherit;
     text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 
   main {
@@ -32,33 +67,217 @@
   }
 }
 
+@layer components {
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgb(18 23 34 / 0.05);
+  }
+
+  .card-link {
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .card-link:hover {
+    border-color: var(--color-brand);
+    box-shadow: 0 4px 14px rgb(26 79 208 / 0.1);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease,
+      color 0.12s ease;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .btn-amazon {
+    background-color: var(--color-cta);
+    color: var(--color-ink);
+  }
+
+  .btn-amazon:hover {
+    background-color: var(--color-cta-dark);
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-dark);
+  }
+
+  .btn-primary[aria-disabled="true"] {
+    background-color: var(--color-line-strong);
+    pointer-events: none;
+  }
+
+  .btn-secondary {
+    border-color: var(--color-line-strong);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    background-color: var(--color-subtle);
+    border: 1px solid var(--color-line);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
+    background-color: var(--color-surface);
+    padding: 0.5rem 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  .crumbs {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+
+  .crumbs a:hover {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .text-link {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Tabla de comparador. */
+  .spec-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .spec-table thead th {
+    background-color: var(--color-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    vertical-align: bottom;
+  }
+
+  .spec-table-compact th,
+  .spec-table-compact td {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .spec-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .spec-table tbody th {
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+}
+
 .prose-guia p {
   margin-top: 1rem;
-  color: #44403c;
-  line-height: 1.7;
+  color: var(--color-ink-soft);
+  font-size: 1.03rem;
+  line-height: 1.75;
 }
 
 .prose-guia h2 {
-  margin-top: 2rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #1c1917;
+  margin-top: 2.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
 }
 
 .prose-guia ul {
   margin-top: 0.75rem;
   list-style: disc;
   padding-left: 1.25rem;
-  color: #44403c;
+  color: var(--color-ink-soft);
   line-height: 1.7;
 }
 
 .prose-guia li {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.prose-guia li::marker {
+  color: var(--color-brand);
 }
 
 .prose-guia a {
-  color: #0f766e;
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prose-guia a:hover {
   text-decoration: underline;
 }

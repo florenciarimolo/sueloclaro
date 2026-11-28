@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacidadPage() {
   const origin = getSiteUrl();
   return (
-    <main className="max-w-2xl">
+    <main className="mx-auto max-w-2xl">
       <JsonLd
         data={webPageJsonLd({
           name: "Privacidad | SueloClaro",
@@ -22,10 +22,10 @@ export default function PrivacidadPage() {
           origin,
         })}
       />
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
+      <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink">
         Privacidad
       </h1>
-      <div className="mt-4 space-y-4 text-stone-700">
+      <div className="mt-4 space-y-4 text-ink-soft">
         <p>
           SueloClaro no crea cuentas de usuario, no guarda favoritos y no pide
           un formulario de contacto en esta versión. Las fichas se leen de la
@@ -44,7 +44,7 @@ export default function PrivacidadPage() {
         <p>
           Responsable: {SITE_OWNER.name}. NIF: {SITE_OWNER.nif}. Domicilio:{" "}
           {SITE_OWNER.address}. Correo:{" "}
-          <a href={`mailto:${SITE_OWNER.email}`} className="text-teal-800 hover:underline">
+          <a href={`mailto:${SITE_OWNER.email}`} className="text-link">
             {SITE_OWNER.email}
           </a>
           .

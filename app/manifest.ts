@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Fichas de robots aspiradores Roborock, Dreame y Xiaomi de gama media.",
     start_url: "/",
     display: "browser",
-    background_color: "#fafaf9",
-    theme_color: "#0f766e",
+    background_color: "#f3f5f8",
+    theme_color: "#1a4fd0",
     lang: "es-ES",
     icons: [
       {

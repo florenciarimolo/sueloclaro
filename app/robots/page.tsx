@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/ProductCard";
+import Link from "next/link";
+import { ProductTable } from "@/components/ProductTable";
 import { RobotFilters } from "@/components/RobotFilters";
 import type { DockKind } from "@/lib/database.types";
+import { toCatalogItem } from "@/lib/catalog-view";
 import { itemListJsonLd, JsonLd, webPageJsonLd } from "@/lib/json-ld";
 import { getBrands, getProducts } from "@/lib/queries";
 import { getSiteUrl } from "@/lib/site";
@@ -94,39 +96,45 @@ export default async function RobotsPage({
               ]),
         ]}
       />
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
-        Robots aspiradores
-      </h1>
-      <p className="mt-3 text-stone-700">
-        Robots aspiradores de Roborock, Dreame y Xiaomi. Filtra por marca,
-        mascotas, alfombras, piso pequeño o tipo de base. En este catálogo no
-        hay un modelo que solo autovacíe.
-      </p>
-      <div className="mt-6">
-        <RobotFilters
-          brands={brands}
-          current={{
-            marca,
-            mascotas: params.mascotas === "1" ? "1" : undefined,
-            alfombras: params.alfombras === "1" ? "1" : undefined,
-            piso: params.piso === "1" ? "1" : undefined,
-            base: dock,
-          }}
-        />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-ink">Robots aspiradores</h1>
+          <p className="mt-2 max-w-2xl text-ink-soft">
+            Robots aspiradores de Roborock, Dreame y Xiaomi. Filtra por marca,
+            mascotas, alfombras, piso pequeño o tipo de base. En este catálogo no
+            hay un modelo que solo autovacíe.
+          </p>
+        </div>
+        <Link href="/#asistente" className="btn btn-secondary btn-sm">
+          ¿No sabes cuál? Responde 4 preguntas
+        </Link>
       </div>
-      <p className="mt-4 text-sm text-stone-500">
-        {`${products.length} modelo${products.length === 1 ? "" : "s"}`}
-      </p>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
+      <div className="mt-6 grid gap-6 xl:grid-cols-[15rem_1fr] xl:items-start">
+        <aside className="xl:sticky xl:top-20">
+          <RobotFilters
+            brands={brands}
+            current={{
+              marca,
+              mascotas: params.mascotas === "1" ? "1" : undefined,
+              alfombras: params.alfombras === "1" ? "1" : undefined,
+              piso: params.piso === "1" ? "1" : undefined,
+              base: dock,
+            }}
+          />
+        </aside>
+        <section aria-label="Resultados" className="min-w-0">
+          <p className="mb-3 text-sm font-semibold text-ink">
+            {`${products.length} modelo${products.length === 1 ? "" : "s"}`}
+          </p>
+          {products.length === 0 ? (
+            <p className="card p-6 text-ink-soft">
+              No hay modelos con esos filtros. Prueba a quitar alguno.
+            </p>
+          ) : (
+            <ProductTable items={products.map(toCatalogItem)} />
+          )}
+        </section>
       </div>
-      {products.length === 0 ? (
-        <p className="mt-6 text-stone-600">
-          No hay modelos con esos filtros. Prueba a quitar alguno.
-        </p>
-      ) : null}
     </main>
   );
 }

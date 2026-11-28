@@ -3,8 +3,8 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TEAL = [15, 118, 110, 255];
-const CREAM = [240, 253, 250, 255];
+const BLUE = [26, 79, 208, 255];
+const WHITE = [255, 255, 255, 255];
 
 function inCircle(x, y, cx, cy, r) {
   const dx = x - cx;
@@ -24,11 +24,11 @@ function sample(px, py, size, opaque) {
   const s = 32 / size;
   const x = px * s;
   const y = py * s;
-  if (inCircle(x, y, 16, 16, 3.5)) return TEAL;
-  if (inRoundRect(x, y, 12.5, 4, 7, 4, 2)) return CREAM;
-  if (inCircle(x, y, 16, 16, 9)) return CREAM;
-  if (inCircle(x, y, 16, 16, 14)) return TEAL;
-  if (opaque) return TEAL;
+  if (inRoundRect(x, y, 12.5, 6, 7, 3.5, 1.75)) return WHITE;
+  if (inCircle(x, y, 16, 17, 3.2)) return BLUE;
+  if (inCircle(x, y, 16, 17, 9.5)) return WHITE;
+  if (opaque) return BLUE;
+  if (inRoundRect(x, y, 0, 0, 32, 32, 8)) return BLUE;
   return [0, 0, 0, 0];
 }
 

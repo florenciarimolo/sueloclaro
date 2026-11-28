@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductTable } from "@/components/ProductTable";
+import { toCatalogItem } from "@/lib/catalog-view";
 import { breadcrumbJsonLd, itemListJsonLd, JsonLd, webPageJsonLd } from "@/lib/json-ld";
 import { getBrandBySlug, getBrands, getProducts } from "@/lib/queries";
 import { getSiteUrl } from "@/lib/site";
@@ -68,36 +69,34 @@ export default async function BrandPage({ params }: Props) {
         ]}
       />
 
-      <nav aria-label="Migas" className="mb-4 text-sm text-stone-500">
+      <nav aria-label="Migas" className="crumbs mb-4">
         <ol className="flex flex-wrap gap-1">
           <li>
-            <Link href="/" className="hover:text-teal-800">
+            <Link href="/">
               Inicio
             </Link>
-            <span aria-hidden="true"> / </span>
+            <span aria-hidden="true"> › </span>
           </li>
           <li>
-            <Link href="/marcas" className="hover:text-teal-800">
+            <Link href="/marcas">
               Marcas
             </Link>
-            <span aria-hidden="true"> / </span>
+            <span aria-hidden="true"> › </span>
           </li>
-          <li aria-current="page" className="text-stone-700">
+          <li aria-current="page" className="text-ink-soft">
             {brand.name}
           </li>
         </ol>
       </nav>
 
-      <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
+      <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink">
         Robots aspiradores {brand.name}
       </h1>
-      <p className="mt-3 text-stone-700">
+      <p className="mt-3 text-ink-soft">
         Modelos {brand.name} de gama media, entre 250 y 600 euros.
       </p>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
+      <div className="mt-6">
+        <ProductTable items={products.map(toCatalogItem)} />
       </div>
     </main>
   );

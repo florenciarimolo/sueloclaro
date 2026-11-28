@@ -67,3 +67,26 @@ export function alternativeFor(
 
   return null;
 }
+
+/**
+ * Modelos con los que tiene sentido comparar en la ficha: primero la
+ * alternativa que propone la ficha, luego los de la misma base con la
+ * succión más parecida.
+ */
+export function similarProducts<T extends DecisionProduct>(
+  product: DecisionProduct,
+  catalog: T[],
+  limit = 3,
+): T[] {
+  const alternative = alternativeFor(product, catalog);
+  const others = catalog.filter((item) => item.slug !== product.slug);
+  const first = alternative ? others.filter((item) => item.slug === alternative.slug) : [];
+  const rest = others
+    .filter((item) => item.slug !== alternative?.slug)
+    .sort(
+      (a, b) =>
+        Number(b.dock === product.dock) - Number(a.dock === product.dock) ||
+        Math.abs(a.pa_suction - product.pa_suction) - Math.abs(b.pa_suction - product.pa_suction),
+    );
+  return [...first, ...rest].slice(0, limit);
+}
