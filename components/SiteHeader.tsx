@@ -7,7 +7,7 @@ import { useEffect, useId, useState } from "react";
 const nav = [
   { href: "/robots", label: "Robots" },
   { href: "/comparar", label: "Comparar" },
-  { href: "/guias/como-elegir-robot-aspirador-gama-media", label: "Guías" },
+  { href: "/guias", label: "Guías" },
   { href: "/marcas", label: "Marcas" },
 ];
 

@@ -1,4 +1,13 @@
 import Link from "next/link";
+import {
+  Brands,
+  Dock,
+  Floors,
+  LowFurniture,
+  Mopping,
+  Navigation,
+  Parquet,
+} from "@/components/GuideArticleMore";
 import type { GuideSlug } from "@/lib/format";
 
 export function GuideArticle({ slug }: { slug: GuideSlug }) {
@@ -11,6 +20,20 @@ export function GuideArticle({ slug }: { slug: GuideSlug }) {
       return <Carpets />;
     case "robot-aspirador-piso-pequeno":
       return <SmallFlat />;
+    case "roborock-dreame-o-xiaomi":
+      return <Brands />;
+    case "robot-aspirador-base-autovaciado":
+      return <Dock />;
+    case "robot-aspirador-que-friega":
+      return <Mopping />;
+    case "robot-aspirador-muebles-bajos":
+      return <LowFurniture />;
+    case "robot-aspirador-navegacion-laser-camara":
+      return <Navigation />;
+    case "robot-aspirador-varias-plantas":
+      return <Floors />;
+    case "robot-aspirador-parquet":
+      return <Parquet />;
   }
 }
 

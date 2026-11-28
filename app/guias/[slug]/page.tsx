@@ -8,7 +8,9 @@ import {
   GUIDE_FAQ,
   GUIDE_FILTERS,
   GUIDE_META,
+  GUIDE_PICK,
   GUIDE_SLUGS,
+  GUIDE_TABLE_SORT,
   type GuideSlug,
 } from "@/lib/format";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
@@ -45,7 +47,9 @@ export default async function GuidePage({ params }: Props) {
   const meta = GUIDE_META[slug];
   const faq = GUIDE_FAQ[slug];
   const origin = getSiteUrl();
-  const related = await getProducts(GUIDE_FILTERS[slug]);
+  const filtered = await getProducts(GUIDE_FILTERS[slug]);
+  const pick = GUIDE_PICK[slug];
+  const related = pick ? pick(filtered) : filtered;
 
   return (
     <main>
@@ -61,6 +65,7 @@ export default async function GuidePage({ params }: Props) {
           breadcrumbJsonLd(
             [
               { name: "Inicio", path: "/" },
+              { name: "Guías", path: "/guias" },
               { name: meta.title, path: `/guias/${slug}` },
             ],
             origin,
@@ -73,6 +78,10 @@ export default async function GuidePage({ params }: Props) {
           <ol className="flex flex-wrap gap-1">
             <li>
               <Link href="/">Inicio</Link>
+              <span aria-hidden="true"> › </span>
+            </li>
+            <li>
+              <Link href="/guias">Guías</Link>
               <span aria-hidden="true"> › </span>
             </li>
             <li aria-current="page" className="text-ink-soft">
@@ -112,7 +121,10 @@ export default async function GuidePage({ params }: Props) {
           <p className="mt-4 text-ink-soft">No hay modelos con este criterio.</p>
         ) : (
           <div className="mt-4">
-            <ProductTable items={related.map(toCatalogItem)} />
+            <ProductTable
+              items={related.map(toCatalogItem)}
+              initialSort={GUIDE_TABLE_SORT[slug]}
+            />
           </div>
         )}
         {meta.listingHref ? (
