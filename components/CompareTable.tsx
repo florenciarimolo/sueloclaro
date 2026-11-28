@@ -16,7 +16,7 @@ type Row = {
 
 const rows: Row[] = [
   {
-    label: "Succión",
+    label: "Aspiración",
     key: (p) => p.pa_suction,
     render: (p, max) => (
       <SuctionBar value={p.pa_suction} max={max}>
@@ -27,7 +27,7 @@ const rows: Row[] = [
   { label: "Base", key: (p) => p.dock, render: (p) => formatDock(p.dock) },
   { label: "Navegación", key: (p) => p.navigation, render: (p) => p.navigation },
   { label: "Mopa", key: (p) => p.mop_type, render: (p) => p.mop_type },
-  { label: "Altura", key: (p) => p.height_mm, render: (p) => formatHeight(p.height_mm) },
+  { label: "Alto", key: (p) => p.height_mm, render: (p) => formatHeight(p.height_mm) },
   { label: "Mascotas", key: (p) => p.pet_hair, render: (p) => <YesNo value={p.pet_hair} /> },
   { label: "Alfombras", key: (p) => p.carpets, render: (p) => <YesNo value={p.carpets} /> },
   { label: "Piso pequeño", key: (p) => p.small_flat, render: (p) => <YesNo value={p.small_flat} /> },

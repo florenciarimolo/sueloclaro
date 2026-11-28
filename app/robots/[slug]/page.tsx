@@ -91,9 +91,9 @@ export default async function ProductPage({ params }: Props) {
       : [{ id: 0, product_id: product.id, color: "Principal", asin: product.asin }];
 
   const keyStats: { Icon: Icon; label: string; value: string }[] = [
-    { Icon: SuctionIcon, label: "Succión", value: formatSuction(product.pa_suction) },
+    { Icon: SuctionIcon, label: "Aspiración", value: formatSuction(product.pa_suction) },
     { Icon: DockIcon, label: "Base", value: formatDock(product.dock) },
-    { Icon: HeightIcon, label: "Altura", value: formatHeight(product.height_mm) },
+    { Icon: HeightIcon, label: "Alto", value: formatHeight(product.height_mm) },
   ];
 
   return (
@@ -235,12 +235,15 @@ export default async function ProductPage({ params }: Props) {
       ) : null}
 
       <section className="mt-10">
-        <h2 className="section-title text-ink">Ficha técnica</h2>
+        <h2 className="section-title text-ink">En detalle</h2>
         <div className="card mt-4 overflow-hidden">
           <table className="spec-table">
             <tbody>
-              <SpecRow Icon={SuctionIcon} label="Succión">
-                {formatSuction(product.pa_suction)}
+              <SpecRow Icon={SuctionIcon} label="Aspiración">
+                <span className="block">{formatSuction(product.pa_suction)}</span>
+                <span className="mt-1 block text-sm font-normal text-ink-soft">
+                  Lo dice el fabricante. Sirve para compararlos, no para saber cómo quedará tu suelo.
+                </span>
               </SpecRow>
               <SpecRow Icon={NavigationIcon} label="Navegación">
                 {product.navigation}
@@ -251,7 +254,7 @@ export default async function ProductPage({ params }: Props) {
               <SpecRow Icon={DockIcon} label="Base">
                 {formatDock(product.dock)}
               </SpecRow>
-              <SpecRow Icon={HeightIcon} label="Altura">
+              <SpecRow Icon={HeightIcon} label="Alto">
                 {formatHeight(product.height_mm)}
               </SpecRow>
               <SpecRow Icon={PetIcon} label="Mascotas">
@@ -304,7 +307,7 @@ export default async function ProductPage({ params }: Props) {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Succión</th>
+                  <th scope="row">Aspiración</th>
                   {lineup.map((item, index) => (
                     <td key={item.slug} className={index === 0 ? "bg-brand-soft/50" : undefined}>
                       <SuctionBar value={item.pa_suction} max={maxSuction}>
@@ -322,7 +325,7 @@ export default async function ProductPage({ params }: Props) {
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">Altura</th>
+                  <th scope="row">Alto</th>
                   {lineup.map((item, index) => (
                     <td key={item.slug} className={`tabular-nums ${index === 0 ? "bg-brand-soft/50" : ""}`}>
                       {formatHeight(item.height_mm)}

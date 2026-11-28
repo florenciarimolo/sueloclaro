@@ -1,4 +1,5 @@
 import type { CatalogItem } from "@/lib/catalog-view";
+import { formatHeight } from "@/lib/format";
 
 export type QuestionId = "pets" | "carpets" | "space" | "low";
 export type Answers = Partial<Record<QuestionId, boolean>>;
@@ -23,7 +24,7 @@ export const QUESTIONS: {
   {
     id: "carpets",
     title: "¿Tienes alfombras?",
-    hint: "Algunos modelos no constan como aptos para alfombras.",
+    hint: "De algunos, el fabricante no dice que valgan en alfombra.",
     yes: "Sí",
     no: "No",
   },
@@ -59,15 +60,15 @@ export function evaluate(item: CatalogItem, answers: Answers): Evaluation {
   if (answers.pets) {
     checks.push(
       item.pet_hair
-        ? { state: "good", text: "Apto para pelo de mascota" }
-        : { state: "bad", text: "No consta como apto para pelo" },
+        ? { state: "good", text: "Pensado para pelo" }
+        : { state: "bad", text: "De pelo, no lo dicen" },
     );
   }
   if (answers.carpets) {
     checks.push(
       item.carpets
-        ? { state: "good", text: "Apto para alfombras" }
-        : { state: "bad", text: "No consta como apto para alfombras" },
+        ? { state: "good", text: "Pensado para alfombras" }
+        : { state: "bad", text: "De alfombras, no lo dicen" },
     );
   }
   if (answers.space === false) {
@@ -86,11 +87,11 @@ export function evaluate(item: CatalogItem, answers: Answers): Evaluation {
   }
   if (answers.low) {
     if (item.height_mm == null) {
-      checks.push({ state: "unknown", text: "La ficha no indica la altura" });
+      checks.push({ state: "unknown", text: "No dicen cuánto mide" });
     } else if (item.height_mm < LOW_FURNITURE_MM) {
-      checks.push({ state: "good", text: `Mide ${item.height_mm} mm de alto` });
+      checks.push({ state: "good", text: `Mide ${formatHeight(item.height_mm)}: pasa bajo unos 9 cm` });
     } else {
-      checks.push({ state: "bad", text: `Mide ${item.height_mm} mm: no pasa por 9 cm` });
+      checks.push({ state: "bad", text: `Mide ${formatHeight(item.height_mm)}: no pasa bajo unos 9 cm` });
     }
   }
 

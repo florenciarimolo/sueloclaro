@@ -4,9 +4,15 @@ export function formatSuction(pa: number): string {
   return `${pa.toLocaleString("es-ES", { useGrouping: "always" })} Pa`;
 }
 
-export function formatHeight(heightMm: number | null): string {
-  if (heightMm == null) return "No consta";
-  return `${heightMm} mm`;
+export function formatHeight(heightMm: number | string | null): string {
+  if (heightMm == null || heightMm === "") return "No la dicen";
+  const mm = typeof heightMm === "number" ? heightMm : Number(heightMm);
+  if (!Number.isFinite(mm)) return "No la dicen";
+  const text = (mm / 10).toLocaleString("es-ES", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  return `${text} cm`;
 }
 
 export function formatDock(dock: DockKind): string {
@@ -14,7 +20,7 @@ export function formatDock(dock: DockKind): string {
     case "none":
       return "Solo carga";
     case "empty":
-      return "Autovaciado";
+      return "Vacía el polvo";
     case "wash_dry":
       return "Vacía, lava y seca";
   }
@@ -98,7 +104,7 @@ export const GUIDE_FAQ: Record<GuideSlug, { question: string; answer: string }[]
     {
       question: "¿Qué miro primero al elegir un robot aspirador de gama media?",
       answer:
-        "La base, no la cifra de succión. Solo carga, autovaciado, o una estación que vacía, lava y seca cambian el trabajo diario más que unos miles de pascales.",
+        "Qué quieres dejar de hacer a mano. Si la base solo carga, el depósito y la mopa los limpias tú. Si vacía, lava y seca, lo hace ella. Eso se nota más que el número de aspiración.",
     },
     {
       question: "¿Los robots de esta gama aspiran y friegan?",
@@ -113,9 +119,9 @@ export const GUIDE_FAQ: Record<GuideSlug, { question: string; answer: string }[]
         "Uno con cepillo que no trence el pelo, base que vacíe el depósito y mopa que se levante en la alfombra. Un modo llamado mascotas no sustituye esas tres cosas.",
     },
     {
-      question: "¿Hace falta mucha succión por el pelo de mascota?",
+      question: "¿Hace falta el modelo que más potencia anuncia si hay pelo?",
       answer:
-        "Ayuda en alfombra, pero un cepillo que se empasta no se arregla con unos miles de pascales más. En el catálogo hay modelos de pelo desde 10.000 Pa.",
+        "No. Hace falta un cepillo que no haga una madeja, una base que vacíe el depósito y una mopa que no empape la alfombra. Hay modelos pensados para pelo que no son los que más aspiración anuncian.",
     },
   ],
   "robot-aspirador-alfombras": [
@@ -125,9 +131,9 @@ export const GUIDE_FAQ: Record<GuideSlug, { question: string; answer: string }[]
         "Sí, si levanta la mopa al detectarlas. Si la mopa sigue húmeda sobre el tejido, deja una franja oscura.",
     },
     {
-      question: "¿Más pascales significan mejor resultado en alfombra?",
+      question: "¿El que anuncia más potencia aspira mejor la alfombra?",
       answer:
-        "La alfombra pide más succión que la baldosa, pero una mopa que no se levanta estropea el resultado aunque la succión sea alta.",
+        "No lo sabemos: esa cifra la pone la marca, no la hemos medido en una alfombra. Lo que evita dejarla húmeda es que la mopa se levante o se quede en la base.",
     },
   ],
   "robot-aspirador-piso-pequeno": [
@@ -139,7 +145,7 @@ export const GUIDE_FAQ: Record<GuideSlug, { question: string; answer: string }[]
     {
       question: "¿Qué modelo del catálogo está pensado para poco espacio?",
       answer:
-        "El Dreame L10s Pro Gen 3. Solo vuelve a cargarse y está marcado para piso pequeño. Mide 97 mm de alto.",
+        "El Dreame L10s Pro Gen 3. Solo se enchufa y está pensado para un piso pequeño. De la altura, el fabricante no dice nada en la ficha que revisamos.",
     },
   ],
 };

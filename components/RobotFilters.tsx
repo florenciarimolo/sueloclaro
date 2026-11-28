@@ -19,8 +19,8 @@ const dockOptions: { value: DockKind | ""; label: string }[] = [
 ];
 
 const needs = [
-  { name: "mascotas", label: "Apto para pelo de mascota" },
-  { name: "alfombras", label: "Apto para alfombras" },
+  { name: "mascotas", label: "Hay pelo de mascota" },
+  { name: "alfombras", label: "Hay alfombras" },
   { name: "piso", label: "Piso pequeño" },
 ] as const;
 

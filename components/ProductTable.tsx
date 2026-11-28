@@ -12,7 +12,7 @@ type SortKey = "name" | "suction" | "height";
 
 const sortLabels: Record<SortKey, string> = {
   name: "Nombre",
-  suction: "Más succión",
+  suction: "Más aspiración",
   height: "Más bajo",
 };
 
@@ -43,7 +43,7 @@ export function ProductTable({
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-ink-soft">
-          Marca <strong className="font-semibold text-ink">Comparar</strong> en dos modelos para verlos lado a lado.
+          Marca <strong className="font-semibold text-ink">Comparar</strong> en dos modelos para verlos lado a lado. El número de aspiración lo pone cada marca.
         </p>
         <label className="flex items-center gap-2 text-sm text-ink-soft">
           Ordenar por
@@ -67,11 +67,11 @@ export function ProductTable({
             <tr>
               <th scope="col">Modelo</th>
               <th scope="col" aria-sort={sort === "suction" ? "descending" : undefined}>
-                Succión
+                Aspiración
               </th>
               <th scope="col">Base</th>
               <th scope="col" aria-sort={sort === "height" ? "ascending" : undefined}>
-                Altura
+                Alto
               </th>
               <th scope="col" className="text-center">Mascotas</th>
               <th scope="col" className="text-center">Alfombras</th>
@@ -153,7 +153,7 @@ export function ProductTable({
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="text-muted">Succión</dt>
+                  <dt className="text-muted">Aspiración</dt>
                   <dd className="font-semibold tabular-nums">{formatSuction(item.pa_suction)}</dd>
                 </div>
                 <div>
@@ -161,7 +161,7 @@ export function ProductTable({
                   <dd className="font-medium">{formatDock(item.dock)}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted">Altura</dt>
+                  <dt className="text-muted">Alto</dt>
                   <dd className="font-medium tabular-nums">{formatHeight(item.height_mm)}</dd>
                 </div>
                 <div>

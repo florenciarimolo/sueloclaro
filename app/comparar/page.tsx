@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: "Comparar robots",
     description:
-      "Compara la ficha técnica de dos robots aspiradores de gama media en SueloClaro.",
+      "Pon dos robots aspiradores de gama media lado a lado y mira en qué casa encaja cada uno.",
     alternates: {
       canonical: "/comparar",
     },
@@ -52,7 +52,7 @@ export default async function ComparePage({
           webPageJsonLd({
             name: "Comparar robots | SueloClaro",
             description:
-              "Compara la ficha técnica de dos robots aspiradores de gama media.",
+              "Pon dos robots aspiradores de gama media lado a lado y mira en qué casa encaja cada uno.",
             path: "/comparar",
             origin,
           }),
@@ -80,7 +80,7 @@ export default async function ComparePage({
 
       <h1 className="text-3xl font-bold tracking-tight text-ink">Comparar robots</h1>
       <p className="mt-2 text-ink-soft">
-        Elige dos modelos. La tabla muestra succión, base, mopa y altura.
+        Elige dos. Verás qué promete cada uno al aspirar, qué hace la base, cómo friega y si cabe bajo el sofá.
       </p>
 
       <div className="mt-6">

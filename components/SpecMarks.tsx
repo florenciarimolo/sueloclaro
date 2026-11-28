@@ -4,7 +4,7 @@ export function YesNo({
   value,
   yes = "Sí",
   // Un false en el catálogo es «no confirmado», no «no sirve».
-  no = "No consta",
+  no = "No lo dice",
   compact = false,
 }: {
   value: boolean;

@@ -100,9 +100,9 @@ export default async function RobotsPage({
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-ink">Robots aspiradores</h1>
           <p className="mt-2 max-w-2xl text-ink-soft">
-            Robots aspiradores de Roborock, Dreame y Xiaomi. Filtra por marca,
-            mascotas, alfombras, piso pequeño o tipo de base. En este catálogo no
-            hay un modelo que solo autovacíe.
+            Robots de Roborock, Dreame y Xiaomi. Filtra por tu casa: pelo,
+            alfombras, poco sitio o el tipo de base. Ninguno se limita a
+            vaciar el polvo y dejarte la mopa a ti.
           </p>
         </div>
         <Link href="/#asistente" className="btn btn-secondary btn-sm">

@@ -118,7 +118,7 @@ export default async function Home() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="section-title text-ink">Los {products.length} modelos de un vistazo</h2>
-            <p className="mt-1 text-ink-soft">Ficha a ficha, con los mismos datos para todos.</p>
+            <p className="mt-1 text-ink-soft">Los mismos datos en todos, para poder compararlos.</p>
           </div>
           <Link href="/robots" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
             Filtrar el listado

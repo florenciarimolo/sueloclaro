@@ -66,7 +66,7 @@ export function RobotFinder({ items }: { items: CatalogItem[] }) {
 
   let summary: string;
   if (answered === 0) {
-    summary = "Responde a las preguntas y ordenamos los modelos según tu casa. De momento, de más a menos succión.";
+    summary = "Responde y te los ordenamos según tu casa. Mientras tanto, van primero los que la marca presenta como más potentes al aspirar.";
   } else if (perfect.length === 0) {
     summary = "Ningún modelo cumple todo. Arriba, los que fallan en menos cosas.";
   } else if (perfect.length === 1) {
@@ -179,9 +179,12 @@ export function RobotFinder({ items }: { items: CatalogItem[] }) {
                         {item.name}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-sm tabular-nums text-ink-soft">
-                      {formatSuction(item.pa_suction)} · {formatDock(item.dock)} · Altura{" "}
-                      {formatHeight(item.height_mm).toLowerCase()}
+                    <p className="mt-1 text-sm text-ink-soft">
+                      {formatDock(item.dock)}
+                      {" · "}
+                      {item.height_mm == null ? "no dicen cuánto mide" : `${formatHeight(item.height_mm)} de alto`}
+                      {" · "}
+                      <span className="tabular-nums">aspira {formatSuction(item.pa_suction)}, según la marca</span>
                     </p>
                     {entry.checks.length > 0 ? (
                       <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5">
